@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-maroon: #3B0715;
+    --color-crimson: #8F1239;
+    --color-purple: #5B21B6;
+    --color-gold: #D4AF37;
+    --color-warm-gold: #F5C451;
+    --color-cream: #FFF7E6;
+    --color-pink: #FBCFE8;
+    --color-dark: #09090B;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  h1, h2, h3, .font-serif-luxury {
+    font-family: 'Cinzel', serif;
+  }
+
+  .font-decorative {
+    font-family: 'Cinzel Decorative', serif;
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(2deg);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.4)) drop-shadow(0 0 35px rgba(245, 196, 81, 0.2));
+  }
+  50% {
+    filter: drop-shadow(0 0 25px rgba(212, 175, 55, 0.8)) drop-shadow(0 0 55px rgba(245, 196, 81, 0.4));
+  }
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes diya-flame {
+  0%, 100% {
+    transform: scale(1) skewX(0deg);
+    opacity: 0.95;
+  }
+  25% {
+    transform: scale(1.08, 0.95) skewX(-2deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.96, 1.05) skewX(2deg);
+    opacity: 0.88;
+  }
+  75% {
+    transform: scale(1.04, 0.98) skewX(-1deg);
+    opacity: 0.98;
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.animate-diya {
+  animation: diya-flame 1.8s ease-in-out infinite;
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #FFF7E6 0%, #F5C451 40%, #D4AF37 70%, #FFF7E6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.ruby-gold-gradient {
+  background: linear-gradient(135deg, #8F1239 0%, #3B0715 50%, #5B21B6 100%);
+}
+
+.glass-gold-card {
+  background: rgba(20, 8, 14, 0.7);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 247, 230, 0.1);
+}
+
+.glass-gold-card:hover {
+  border-color: rgba(212, 175, 55, 0.5);
+  box-shadow: 0 25px 60px rgba(212, 175, 55, 0.15), inset 0 1px 0 rgba(255, 247, 230, 0.2);
+}
+
+.gold-border-glow {
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.15);
+}
+
+/* Custom smooth scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0A0508;
+}
+::-webkit-scrollbar-thumb {
+  background: #3B0715;
+  border-radius: 4px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8F1239;
+}
+
+
+html { scroll-behavior: smooth; }
+body { background: #0A0508; overflow-x: hidden; }
+button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid #F5C451; outline-offset: 3px; }
+.mobile-drawer-in { animation: drawer-in .24s ease-out both; }
+@keyframes drawer-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+.gift-box-shell { transform-style: preserve-3d; }
+.gift-opening { animation: gift-open .9s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes gift-open { 0% { transform: scale(1) rotate(0); } 25% { transform: scale(1.08) rotate(-3deg); } 45% { transform: scale(1.12) rotate(3deg); } 100% { transform: scale(1.1) rotate(0); filter: drop-shadow(0 0 40px rgba(245,196,81,.8)); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+
+@keyframes rkv-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rkv-zoom-in { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
+@keyframes rkv-slide-down { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: translateY(0); } }
+.animate-in { animation-fill-mode: both; }
+.animate-in.fade-in { animation: rkv-fade-in .5s ease-out both; }
+.animate-in.zoom-in-95 { animation: rkv-zoom-in .6s cubic-bezier(.2,.8,.2,1) both; }
+.animate-in.zoom-in-90 { animation: rkv-zoom-in .7s cubic-bezier(.2,.8,.2,1) both; }
+.animate-in.slide-in-from-top-4 { animation: rkv-slide-down .3s ease-out both; }
+.gift-lid { transform-origin: 50% 100%; transition: transform .9s cubic-bezier(.2,.8,.2,1); }
+.gift-opening .gift-lid { transform: translateY(-22px) rotate(-14deg) translateX(12px); }
+.gift-light { opacity: 0; transform: scale(.4); transition: opacity .5s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+.gift-opening .gift-light { opacity: 1; transform: scale(1.25); }
+.gift-ribbon { transition: transform .75s cubic-bezier(.2,.8,.2,1), opacity .5s ease; }
+.gift-opening .gift-ribbon { transform: scaleY(.15); opacity: .35; }
+@media (max-width: 639px) {
+  .gift-box-shell { transform: scale(.9); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gift-lid, .gift-light, .gift-ribbon { transition: none !important; }
+}
+
+/* RakhiVerse premium finishing layer */
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -5rem;
+  z-index: 200;
+  padding: .7rem 1rem;
+  border-radius: 999px;
+  background: #F5C451;
+  color: #0A0508;
+  font-weight: 800;
+  font-size: .75rem;
+  transition: top .2s ease;
+}
+.skip-link:focus { top: 1rem; }
+section[id] { scroll-margin-top: 5.5rem; }
+.film-grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .075;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+}
+.text-balance { text-wrap: balance; }
+.premium-divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(212,175,55,.4), transparent); }
+@media (max-width: 639px) {
+  .film-grain::after { opacity: .04; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skip-link { transition: none; }
+}
